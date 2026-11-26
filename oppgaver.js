@@ -25,12 +25,14 @@ const temperaturer = [-4, -6, -2, 1, -8, -11, -3];
 //     Tips: bruk en template literal: `Hei, ${navn}!`
 function hilsen(navn) {
   // LØSNING
+  return `Hei, ${navn}!`
 }
 
 // Oppgave 2: Hvor mange blokker trengs til gulvet i en hytte på 4 x 5 blokker?
 //     Returner arealet av et rektangel (bredde ganger høyde)
 function rektangelAreal(bredde, hoyde) {
   // LØSNING
+  return bredde * hoyde
 }
 
 // Oppgave 3: En venn i USA spør på Discord hvor kaldt det er i Tromsø.
@@ -38,6 +40,7 @@ function rektangelAreal(bredde, hoyde) {
 //     (Den motsatte formelen er C = (F - 32) * 5/9.)
 function celsiusTilFahrenheit(celsius) {
   // LØSNING
+  return celsius * 9 / 5 + 32
 }
 
 
@@ -47,17 +50,35 @@ function celsiusTilFahrenheit(celsius) {
 //     Returner summen av alle tallene i en array. Bruk en for-løkke.
 function sum(tall) {
   // LØSNING
+  let total = 0
+  for (let i = 0; i < tall.length; i++) {
+    total = total + tall[i];
+  }
+  return total;
+
 }
 
 // Oppgave 5: Returner gjennomsnittet av tallene. Gjenbruk sum()!
 function gjennomsnitt(tall) {
   // LØSNING
+  let gjennomsnittet = sum(tall) / tall.length
+  return gjennomsnittet
+
 }
 
 // Oppgave 6: Hvor mange dager med kuldegrader var det? (Trenger du vinterdekk?)
 //     Returner HVOR MANGE tall som er under 0. Bruk for-løkke + if.
 function antallUnderNull(tall) {
   // LØSNING
+  let dagene = 0
+  for (let i = 0; i < tall.length; i++) {
+    if (tall[i] <= 0) {
+      dagene++;
+    }
+
+  }
+  return dagene;
+
 }
 
 
@@ -67,20 +88,50 @@ function antallUnderNull(tall) {
 //     Returner det største tallet i arrayen – UTEN Math.max og UTEN .sort()
 function storste(tall) {
   // LØSNING
-}
+  let varmest = tall[0];
+  for (let i = 0; i < tall.length; i++) {
+    if (tall[i] > varmest) {
+      varmest = tall[i];
+    }
 
+  }
+  return varmest;
+}
 // Oppgave 8: Returner en NY array med bare kuldegradene (tall under 0).
 //     Den opprinnelige arrayen skal ikke endres.
 function bareKuldegrader(tall) {
   // LØSNING
+
+  let bareKuldegrader = [];
+
+  for (let i = 0; i < tall.length; i++) {
+    if (tall[i] <= 0) {
+      bareKuldegrader.push(tall[i]);
+    }
+  }
+  return bareKuldegrader;
 }
 
 // Oppgave 9: Sorter tallene fra lavest til høyest – UTEN .sort().
 //     Lag din egen sorteringsalgoritme (f.eks. boblesortering).
-//     Returner en NY array, ikke endre den opprinnelige.
+//     Returner en NY array, ikke endre den opprinnelige.528
 function sorterStigende(tall) {
   // LØSNING
+  let arr = [...tall]
+  for (let i = 0; i < arr.length; i++) {
+    let minIndeks = i;
+    for (let j = i + 1; j < arr.length; j++) {
+      if (arr[minIndeks] > arr[j]) {
+        minIndeks = j
+      }
+    }
+    [arr[i], arr[minIndeks]] = [arr[minIndeks], arr[i]]
+
+  }
+  return arr
 }
+
+
 
 
 // #####################################################
@@ -98,6 +149,8 @@ const runder = [120, 85, 140, 95, 110];
 //     lagGamertag("Ola", 99) -> "Ola99"
 function lagGamertag(navn, tall) {
   // LØSNING
+  let nick = navn + tall;
+  return nick;
 }
 
 
@@ -107,6 +160,7 @@ function lagGamertag(navn, tall) {
 //     Tips: return alder >= grense;  (sammenligningen gir true/false)
 function erGammelNok(alder, grense) {
   // LØSNING
+  return alder >= grense
 }
 
 // Oppgave 12: BreiLAN innfører billettpriser. VG1 betaler 100 kr og resten av skolen 150 kr.
@@ -116,7 +170,15 @@ function erGammelNok(alder, grense) {
 //     Tips: bruk if og else.
 function billettpris(erVG1) {
   // LØSNING
+  if (erVG1 == true) {
+    return 100;
+  }
+  else {
+    return 150;
+  }
 }
+
+
 
 
 // ---------- GUL ----------
@@ -132,15 +194,42 @@ function billettpris(erVG1) {
 //
 //     Tips: andel = antall i valgt fraksjon / totalt * 100
 function velgFraksjon(alliance, horde, valg) {
-  // LØSNING
+  // LØSNING7
+ let antallFraksjon = 0
+  if (valg == "Alliance") {
+    antallFraksjon = alliance;
+  }
+  else if (valg == "Horde") {
+    antallFraksjon = horde;
+  }
+
+  let total = alliance + horde;
+  let andel = antallFraksjon / total * 100;
+  if (andel <= 50 ) {
+    return `Welcome to the ${valg}!`
+  }
+  else if (andel > 50)
+    return `The faction is currently unavailable on this ruleset due to population imbalance`
+
 }
+
 
 // Oppgave 14: Hvor mange runder fikk laget MER enn grensen?
 //     antallOver(runder, 100) -> 3
 //     Tips: samme oppskrift som antallUnderNull() i oppgave 6.
 function antallOver(poeng, grense) {
   // LØSNING
+let runderover = 0;
+
+
+
+for (let i = 0; i < poeng.length; i++)
+  if (poeng[i]>grense){
+    runderover++;
+  }
+  return runderover
 }
+
 
 
 // #####################################################
@@ -192,6 +281,7 @@ const resultater = [
 //     kanDelta(16, "Fortnite") -> true
 function kanDelta(alder, spill) {
   // LØSNING
+return erGammelNok (alder,aldersgrenser[spill] )
 }
 
 
@@ -202,6 +292,15 @@ function kanDelta(alder, spill) {
 //     totalInntekt(deltakere) -> 700
 function totalInntekt(deltakere) {
   // LØSNING
+  let billettesPris = 0;
+  for (let i = 0; i < deltakere.length; i++){
+
+  billettesPris = billettesPris + billettpris(deltakere[i].vg1)
+
+
+  }
+return billettesPris
+
 }
 
 
@@ -213,6 +312,14 @@ function totalInntekt(deltakere) {
 //     toppTre(resultater) -> ["Kari", "Jonas", "Ali"]
 function toppTre(resultater) {
   // LØSNING
+
+  let poengs = ""
+for (let i = 0; i < resultater.length; i++){
+  poengs = poengs ++ sorterStigende(resultater[i].poeng)
+
+}
+let top3 = sorterStigende(resultater.poeng)[1,2,3]
+return top3
 }
 
 
