@@ -313,14 +313,14 @@ return billettesPris
 function toppTre(resultater) {
   // LØSNING
 
-  let poengs = ""
-for (let i = 0; i < resultater.length; i++){
-  poengs = poengs ++ sorterStigende(resultater[i].poeng)
+//  let poengs = ""
+//for (let i = 0; i < resultater.length; i++){
+// poengs = poengs ++ sorterStigende(resultater[i].poeng)
 
 }
-let top3 = sorterStigende(resultater.poeng)[1,2,3]
-return top3
-}
+//let top3 = sorterStigende(resultater.poeng)[1,2,3]
+//return top3
+//}
 
 
 
